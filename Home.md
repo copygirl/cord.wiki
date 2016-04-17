@@ -4,6 +4,8 @@ This page just gives a brief overview over the configuration files you need to c
 
 ### `auth.json` file
 
+This file is used to define any number of sockets, each one representing a connection to some service. It might have made more sense to call this file `sockets.json`, but this way it actually looks important.
+
 ```js
 {
   "<socket-id>": {
@@ -22,6 +24,8 @@ This page just gives a brief overview over the configuration files you need to c
 
 ### `config.json` file
 
+This file is used to load and configure cord's plugs. Unlike sockets, there is only one instance active per plug type. If a plug is not specified in the config file, it will not be loaded. May have been more appropriate to call this `plugs.json`, but eh, \**shrugs**.
+
 ```js
 {
   "<plug>": {
@@ -33,7 +37,7 @@ This page just gives a brief overview over the configuration files you need to c
 }
 ```
 
-- `<plug>`: Type of the plug, such as `"Logging"` or `"Bridge"`. Unlike sockets, there is only one instance active per plug type. If a plug is not specified in the config file, it will not be loaded.
+- `<plug>`: Type of the plug, such as `"Logging"` or `"Bridge"`.
 - `enabled`: Optional (default: true). If false, prevents the plug from being created. Useful if you want to temporarily disable a plug but don't want to remove the configuration from the config file.
 - `debug`: Optional (default: false). If true, might log debug messages to the console.
 
