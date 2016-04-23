@@ -1,5 +1,3 @@
-## IRC Socket
-
 The **IRC** socket manages a connection to a single IRC server.
 
 - Incoming action messages will contain `Socket.Action`.
