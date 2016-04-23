@@ -1,5 +1,3 @@
-## Discord Socket
-
 The **Discord** socket is used to manage a connection with the Discord server and API. Currently, we're using [discord.js](https://github.com/hydrabolt/discord.js) to power this socket, though as we're building a wrapper around it anyway, it might be a bit high-level for our purposes.
 
 - Messages starting and ending with an underscore (`_`) are turned into `Socket.Action` messages.
