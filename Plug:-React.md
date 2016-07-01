@@ -52,13 +52,14 @@ The property value can either be a string (as seen above), an array or a functio
 
 For more complicated commands, you will have to use functions. Fortunately, cord parses function parameters and passes in appropriate values. The following function parameter names are handled in special ways:
 
-##### Regular function commands
-
 - `cord`: Set to cord's instance.
 - `message`: Set to the incoming message object.
 - `target`: Set to the target channel object.
 - `sender`: Set to the sender user object.
 - `config`: Set to the comm's config object (defined in `config.json`).
+
+##### Regular function commands
+
 - `contents`: Set to whole text after the command. Turns off required # of arguments.
 - `...args`: Contains the (remaining) arguments passed to the command.
 - Any additional parameters are handled as required command arguments.
