@@ -75,7 +75,7 @@ exports.testOne  = (one) => "One!";
 
 exports.testTwo  = (one, two) => "Two!";
 // "~two foo bar" => "Two!"
-// "~two" => "two: Expected 1 argument, but got 2."
+// "~two" => "two: Expected 1 argument, but got 0."
 
 exports.testAny  = (...args) => "Any!";
 // "~any" => "Any!"
