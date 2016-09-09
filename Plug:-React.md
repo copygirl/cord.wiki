@@ -3,7 +3,7 @@ The **React** plug adds commands to cord. They are organized into files inside t
 ### `config.json` Configuration
 
 ```js
-"Bridge": {
+"React": {
   "enabled": true,
   "debug": false,
   
