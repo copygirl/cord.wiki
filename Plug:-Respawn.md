@@ -3,7 +3,7 @@ The **Respawn** plug takes care of reconnecting sockets after they have been dis
 ### `config.json` Configuration
 
 ```js
-"Bridge": {
+"Respawn": {
   "enabled": true,
   "debug": false,
   
