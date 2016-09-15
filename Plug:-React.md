@@ -30,13 +30,23 @@ For an even quicker crash course on commands, simply look at [`comms/test.js`](h
 Each exported property will add one command to cord:
 
 ```js
+let { Action } = require("../sockets/Socket");
 module.exports = {
-  about: "I'm cord v2.0, a bot written by copygirl.",
-  help: "No help available."
+  about: "I'm cord v2.2, a bot written by copygirl.",
+  help: (sender) => [ Action, "hugs ", sender, "!" ],
 };
 // or
-exports.about = "I'm cord v2.0, a bot written by copygirl.";
-exports.help = "No help available.";
+exports.about = "I'm cord v2.2, a bot written by copygirl.";
+exports.help = (sender) => [ Action, "hugs ", sender, "!" ];
+// or
+exports.about = {
+  help: "Display info about this bot.",
+  action: "I'm cord v2.2, a bot written by copygirl."
+};
+exports.help = {
+  help: "Helps you out by giving you a biiig hug~!",
+  action: (sender) => [ Action, "hugs ", sender, "!" ]
+};
 ```
 
 They property key can either be plain text or a [regex](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions).
@@ -61,8 +71,8 @@ For more complicated commands, you will have to use functions. Fortunately, cord
 ##### Regular function commands
 
 - `contents`: Set to whole text after the command. Turns off required # of arguments.
-- `...args`: Contains the (remaining) arguments passed to the command.
-- Any additional parameters are handled as required command arguments.
+- Any additional parameters are handled as required command arguments. (Unless.. well see below!)
+- Spread parameters (`...args`, can be any name) will capture 0 or more arguments.
 
 ```js
 exports.testNone = () => "None!";
@@ -92,6 +102,18 @@ exports.testTwoOrMore = (one, two, ...args) => "More!";
 - `...matches`: Contains all matched strings.
 - Any additional parameters are set to the matched groups.
 
+If you set the comm's `name`, it will be listed in `~comms` and available through `~help <name>`:
+
+```js
+exports[/1d20/] = {
+  name: "rollD20",
+  help: "Rolls a 1d20 die.",
+  usage: "1d20",
+  action: () =>
+    Math.floor(Math.random() * 20),
+};
+```
+
 ##### Message parts
 
 Unlike simple response messages made from arrays selecting a random response, functions returning arrays are handled differently. When returning an array from a function, a message object is crated made up of parts from the array. This is useful for creating action-style messages:
@@ -101,15 +123,19 @@ let { Action } = require("../sockets/Socket");
 exports.hug = (sender) => [ Action, "hugs ", sender, "." ];
 ```
 
-##### Argument transformation
+##### Default parameter values
 
-By default, every non-special argument is a string. Using default parameter values you can define which type of value you'd like the argument to be. The following types can be parsed:
+By default, every non-special argument is a string. Using default parameter values you can define special behavior, such as optional arguments and which type of value you'd like the argument to be.
 
+- `null`: Optional parameter (string or `null` if none)
+- Any string: Optional string with default value
+- Any number: Optional number with default value
 - `Number`: Integer (Yes, Javascript numbers usually include floating point numbers.)
 - `Socket`
 - `Socket.User`
 - `Socket.Channel`
 - `Socket.Resolveable`: User or Channel
+- `[`**<type>**`]`: Optional parameter (**<type>** or null if none)
 
 ```js
 let Socket = require("../sockets/Socket");
@@ -119,8 +145,10 @@ exports.add = (a=Number, b=Number) =>
   `${a} + ${b} = ${a+b}`
 // "~add 2 4" => "2 + 4 = 6"
 
-exports.hug = (sender, user=User) =>
-  [ Action, "gives ", user.mention, " a hug from ", sender, "." ];
+exports.hug = (sender, user=[User]) =>
+  (user ? [ Action, "gives ", sender.mention, " a hug." ]
+        : [ Action, "gives ", user.mention, " a hug from ", sender, "." ]);
+// "~hug" => "* cord gives copygirl a hug."
 // "~hug asie" => "* cord gives asie a hug from copygirl."
 // "~hug discord:Thog" => "* cord gives @Thog a hug from copygirl."
 
